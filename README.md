@@ -16,6 +16,7 @@ git instead of only inside the keyboard.
 - `.github/workflows/build.yml`: builds on every push and uploads `out/` as an artifact.
 - `tools/kdfu.py`: USB firmware updater, see `tools/README.md`.
 - `windows/usturk.klc`: Windows keyboard layout for the Turkish letters, see Turkish letters.
+- `windows/install.ps1`: compiles and installs that layout, see Turkish letters.
 
 ## Build
 
@@ -93,11 +94,25 @@ stays a normal Alt.
 
 Install the layout once per computer:
 
-1. Install Microsoft Keyboard Layout Creator 1.4 from the Microsoft download center.
-2. Copy `windows/usturk.klc` to a local Windows folder, open it with File, Load Source File.
-3. Choose Project, Build DLL and Setup Package, then run `setup.exe` from the created folder.
-4. Sign out and in again. In Settings, Time and language, Language and region, English (United
-   States), keyboard options, add "US with Turkish letters" and remove the plain US keyboard.
+1. Install Microsoft Keyboard Layout Creator 1.4 from the Microsoft download center. Only its
+   compiler is used. Its own Build DLL and Setup Package command crashes on this layout.
+2. Copy `windows/usturk.klc` and `windows/install.ps1` into the same local Windows folder.
+3. In PowerShell started as administrator, in that folder, run
+   `powershell -ExecutionPolicy Bypass -File .\install.ps1`. It compiles the layout, copies
+   `usturk.dll` to `System32` and `SysWOW64` and registers it as keyboard layout `a0000409`.
+4. Restart Windows.
+5. In a normal PowerShell, make it the keyboard of English (United States):
+
+```
+$list = Get-WinUserLanguageList
+$list[0].InputMethodTips.Clear()
+$list[0].InputMethodTips.Add('0409:a0000409')
+Set-WinUserLanguageList $list -Force
+```
+
+To go back to the plain US layout run the same commands with `0409:00000409`. To remove the
+layout afterwards delete the registry key
+`HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0000409` and the two DLLs.
 
 ## Patches
 
