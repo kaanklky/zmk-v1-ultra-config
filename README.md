@@ -78,18 +78,26 @@ On the Windows Fn layer, Fn + S, C, G, I, O, U type the letters below. Add Shift
 | Fn + O | ö | Ö |
 | Fn + U | ü | Ü |
 
-The keyboard only sends Right Alt + letter. Windows turns that into the letter through the
-layout in `windows/usturk.klc`, which is the US layout plus those AltGr combinations. Install it
-once per computer:
+The keyboard sends a key that an ANSI board does not physically have, and the Windows layout
+in `windows/usturk.klc` (the US layout plus these six keys) turns it into the letter. Right Alt
+stays a normal Alt.
+
+| Keys | Key sent | Windows scan code |
+| --- | --- | --- |
+| Fn + S | `NON_US_BSLH` | 56 |
+| Fn + C | `INT1` | 73 |
+| Fn + G | `KP_COMMA` | 7e |
+| Fn + I | `INT3` | 7d |
+| Fn + O | `INT4` | 79 |
+| Fn + U | `INT5` | 7b |
+
+Install the layout once per computer:
 
 1. Install Microsoft Keyboard Layout Creator 1.4 from the Microsoft download center.
 2. Copy `windows/usturk.klc` to a local Windows folder, open it with File, Load Source File.
 3. Choose Project, Build DLL and Setup Package, then run `setup.exe` from the created folder.
 4. Sign out and in again. In Settings, Time and language, Language and region, English (United
    States), keyboard options, add "US with Turkish letters" and remove the plain US keyboard.
-
-With this layout Right Alt acts as AltGr, so Right Alt and Ctrl + Alt shortcuts on S, C, G, I,
-O and U type the letter instead.
 
 ## Patches
 
