@@ -48,6 +48,8 @@ try {
         $bytes = [IO.File]::ReadAllBytes($dll)
         Set-Byte -Data $bytes -Pattern '6c 00 ff 00 e4 00' -Offset 4 -Value 0xE1
         Set-Byte -Data $bytes -Pattern 'e4 01 fc 00 dc 00' -Offset 0 -Value 0xE1
+        Set-Byte -Data $bytes -Pattern '6c 00 ff 00 e1 00' -Offset 0 -Value 0xE9
+        Set-Byte -Data $bytes -Pattern '6c 01 f6 00 d6 00' -Offset 0 -Value 0xE9
         [IO.File]::WriteAllBytes($dll, $bytes)
 
         $installed = Join-Path $target.Folder 'usturk.dll'
