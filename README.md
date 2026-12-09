@@ -100,6 +100,9 @@ Install the layout once per computer:
 3. In PowerShell started as administrator, in that folder, run
    `powershell -ExecutionPolicy Bypass -File .\install.ps1`. It compiles the layout, copies
    `usturk.dll` to `System32` and `SysWOW64` and registers it as keyboard layout `a0000409`.
+   The compiler only knows a few virtual key names, so the key for ü is compiled as `ICO_00`,
+   which Windows types as `00`, and the script then changes it to `OEM_AX` in the DLL. Running
+   the script again updates an installed layout, the previous DLL is kept as `usturk.dll.*.old`.
 4. Restart Windows.
 5. In a normal PowerShell, make it the keyboard of English (United States):
 
