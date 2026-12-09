@@ -15,6 +15,7 @@ git instead of only inside the keyboard.
 - `patches/`: patches for the pinned `Keychron/zmk` checkout, applied by the build, see Patches.
 - `.github/workflows/build.yml`: builds on every push and uploads `out/` as an artifact.
 - `tools/kdfu.py`: USB firmware updater, see `tools/README.md`.
+- `windows/usturk.klc`: Windows keyboard layout for the Turkish letters, see Turkish letters.
 
 ## Build
 
@@ -63,6 +64,32 @@ firmware still answers on USB.
   Windows layer is empty, so a turn falls through to the volume binding of the Mac layer.
 - Launcher macros (M1 to M5 on Fn + 1 to 5) are kept in the keyboard, not in this repository.
   A Launcher factory reset or a change of `ZMK_BUILDDATE` in `launcher.h` of the fork deletes them.
+
+## Turkish letters
+
+On the Windows Fn layer, Fn + S, C, G, I, O, U type the letters below. Add Shift for upper case.
+
+| Keys | Letter | With Shift |
+| --- | --- | --- |
+| Fn + S | ş | Ş |
+| Fn + C | ç | Ç |
+| Fn + G | ğ | Ğ |
+| Fn + I | ı | İ |
+| Fn + O | ö | Ö |
+| Fn + U | ü | Ü |
+
+The keyboard only sends Right Alt + letter. Windows turns that into the letter through the
+layout in `windows/usturk.klc`, which is the US layout plus those AltGr combinations. Install it
+once per computer:
+
+1. Install Microsoft Keyboard Layout Creator 1.4 from the Microsoft download center.
+2. Copy `windows/usturk.klc` to a local Windows folder, open it with File, Load Source File.
+3. Choose Project, Build DLL and Setup Package, then run `setup.exe` from the created folder.
+4. Sign out and in again. In Settings, Time and language, Language and region, English (United
+   States), keyboard options, add "US with Turkish letters" and remove the plain US keyboard.
+
+With this layout Right Alt acts as AltGr, so Right Alt and Ctrl + Alt shortcuts on S, C, G, I,
+O and U type the letter instead.
 
 ## Patches
 
