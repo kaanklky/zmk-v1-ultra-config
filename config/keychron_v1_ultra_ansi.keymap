@@ -273,9 +273,9 @@
             bindings = <
             &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp C_PLAY_PAUSE
             &trans &macro1 0x770001 &macro1 0x770002 &macro1 0x770003 &macro1 0x770004 &macro1 0x770005 &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp PG_UP
-            &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp PG_DN
-            &trans &trans &trans &trans &trans &kc BATINFO &kc NKRO &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &kp RA(U) &kp RA(I) &kp RA(O) &trans &trans &trans &trans &kp PG_UP
+            &trans &trans &kp RA(S) &trans &trans &kp RA(G) &trans &trans &trans &trans &trans &trans &trans &kp PG_DN
+            &trans &trans &trans &kp RA(C) &trans &kc BATINFO &kc NKRO &trans &trans &trans &trans &trans &trans
             &trans &trans &trans &key_loop SPACE &trans &trans &trans &trans &trans &trans
             &none &trans &trans &trans &trans
             >;
