@@ -10,6 +10,19 @@ if (-not (Test-Path $compiler)) {
     throw "Microsoft Keyboard Layout Creator 1.4 is not installed: $compiler"
 }
 
+function Set-Byte {
+    param([byte[]]$Data, [string]$Pattern, [int]$Offset, [byte]$Value)
+
+    $latin1 = [Text.Encoding]::GetEncoding(28591)
+    $haystack = $latin1.GetString($Data)
+    $needle = $latin1.GetString([byte[]]($Pattern -split ' ' | ForEach-Object { [Convert]::ToByte($_, 16) }))
+    $first = $haystack.IndexOf($needle, [StringComparison]::Ordinal)
+    if ($first -lt 0 -or $haystack.IndexOf($needle, $first + 1, [StringComparison]::Ordinal) -ge 0) {
+        throw "Expected exactly one match for $Pattern in the compiled DLL."
+    }
+    $Data[$first + $Offset] = $Value
+}
+
 $source = Join-Path $PSScriptRoot 'usturk.klc'
 $work = Join-Path $env:TEMP ('usturk-' + [guid]::NewGuid())
 $targets = @(
@@ -32,7 +45,16 @@ try {
         if (-not (Test-Path $dll)) {
             throw "The compiler produced no DLL for $($target.Flag)."
         }
-        Copy-Item $dll (Join-Path $target.Folder 'usturk.dll') -Force
+        $bytes = [IO.File]::ReadAllBytes($dll)
+        Set-Byte -Data $bytes -Pattern '6c 00 ff 00 e4 00' -Offset 4 -Value 0xE1
+        Set-Byte -Data $bytes -Pattern 'e4 01 fc 00 dc 00' -Offset 0 -Value 0xE1
+        [IO.File]::WriteAllBytes($dll, $bytes)
+
+        $installed = Join-Path $target.Folder 'usturk.dll'
+        if (Test-Path $installed) {
+            Move-Item $installed "$installed.$([guid]::NewGuid()).old"
+        }
+        Copy-Item $dll $installed
     }
 } finally {
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
